@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# data 
+wednesdaydata.csv
+cleaned_wednesday.csv
