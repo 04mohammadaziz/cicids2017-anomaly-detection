@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-df = pd.read_csv("wednesdaydata.csv")
+df = pd.read_csv("/Users/mohammadaziz/Desktop/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv")
 
 # removing stray spaces
 df.columns = df.columns.str.strip()
@@ -29,3 +29,7 @@ df.to_csv("cleaned_wednesday.csv", index=False)
 
 print(df.shape)
 print(df["Label"].value_counts())
+print("Number of columns:", df.shape[1])
+#print(df.columns.tolist())
+
+print(df.head())
