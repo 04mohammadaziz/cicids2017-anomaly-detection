@@ -1,7 +1,12 @@
 import numpy as np
 import pandas as pd
 
-df = pd.read_csv("/Users/mohammadaziz/Desktop/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv")
+from pathlib import Path
+
+DATA_DIR = Path("data")
+DATA_DIR.mkdir(exist_ok=True)
+
+df = pd.read_csv(DATA_DIR / "wednesdaydata.csv")
 
 # removing stray spaces
 df.columns = df.columns.str.strip()
@@ -25,7 +30,7 @@ df[features] = df[features].replace([np.inf, -np.inf], np.nan)
 df = df.drop_duplicates().reset_index(drop=True)
 
 # Keep NaNs for now. will change after the train/val/test split,
-df.to_csv("cleaned_wednesday.csv", index=False)
+df.to_csv(DATA_DIR / "cleaned_wednesday.csv", index=False)
 
 print(df.shape)
 print(df["Label"].value_counts())
