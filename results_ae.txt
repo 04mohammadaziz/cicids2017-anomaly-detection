@@ -1,0 +1,20 @@
+threshold: 0.12293812098785616
+PR-AUC: 0.9437
+ROC-AUC: 0.9578
+MCC: 0.8420
+
+              precision    recall  f1-score   support
+
+      benign     0.9499    0.9498    0.9499     83407
+      attack     0.8920    0.8922    0.8921     38761
+
+    accuracy                         0.9315    122168
+   macro avg     0.9210    0.9210    0.9210    122168
+weighted avg     0.9315    0.9315    0.9315    122168
+
+a
+Heartbleed          1.000000
+DoS Slowhttptest    0.961759
+DoS Hulk            0.898785
+DoS GoldenEye       0.889645
+DoS slowloris       0.617456
