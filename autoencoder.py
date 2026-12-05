@@ -57,24 +57,29 @@ print(report)
 print(recall_per_type)
 print(f"PR-AUC: {pr_auc:.4f}   ROC-AUC: {roc:.4f}   MCC: {mcc:.4f}")
 
-# save metrics + scores (CSV so they're human-readable)
-with open("results_ae.txt", "w") as f:
+# save metrics + scores
+with open("autoencoder_results.txt", "w") as f:
     f.write(f"threshold: {threshold}\nPR-AUC: {pr_auc:.4f}\nROC-AUC: {roc:.4f}\nMCC: {mcc:.4f}\n\n")
     f.write(report + "\n" + recall_per_type.to_string())
-np.savetxt("ae_scores.csv", scores, delimiter=",", fmt="%.6f")   # for the step-8 comparison
+np.savetxt("autoencoder_scores.csv", scores, delimiter=",", fmt="%.6f")
 np.savetxt("y_test.csv", y_test, delimiter=",", fmt="%d")
-np.savetxt("ae_pred.csv", y_pred, delimiter=",", fmt="%d")       # predictions for the comparison
+np.savetxt("autoencoder_pred.csv", y_pred, delimiter=",", fmt="%d")
 
 # figure 1: training loss
 plt.plot(hist.history["loss"], label="train"); plt.plot(hist.history["val_loss"], label="val")
-plt.legend(); plt.title("loss"); plt.savefig("figures/ae_loss.png"); plt.close()
+plt.xlabel("epoch"); plt.ylabel("MSE"); plt.legend(); plt.title("Autoencoder training loss")
+plt.savefig("figures/autoencoder_loss.png", dpi=150, bbox_inches="tight"); plt.close()
 
-# figure 2: reconstruction error (benign vs attack)
-plt.hist(scores[y_test==0], 60, alpha=.6, label="benign")
-plt.hist(scores[y_test==1], 60, alpha=.6, label="attack")
-plt.axvline(threshold, color="red", ls="--"); plt.yscale("log"); plt.legend()
-plt.title("reconstruction error"); plt.savefig("figures/ae_hist.png"); plt.close()
+# figure 2: reconstruction error (benign vs attack), zoomed past the 2 benign outliers
+bins = np.linspace(0, 12, 61)
+plt.hist(scores[y_test==0], bins, alpha=.6, label="benign")
+plt.hist(scores[y_test==1], bins, alpha=.6, label="attack")
+plt.axvline(threshold, color="red", ls="--", label="threshold")
+plt.yscale("log"); plt.xlabel("reconstruction error"); plt.ylabel("number of flows")
+plt.title("Autoencoder reconstruction error"); plt.legend()
+plt.savefig("figures/autoencoder_hist.png", dpi=150, bbox_inches="tight"); plt.close()
 
 # figure 3: precision-recall curve
 plt.plot(r, p); plt.xlabel("recall"); plt.ylabel("precision")
-plt.title(f"PR curve (AUC={pr_auc:.3f})"); plt.savefig("figures/ae_pr.png"); plt.close()
+plt.title(f"Autoencoder PR curve (AUC={pr_auc:.3f})")
+plt.savefig("figures/autoencoder_pr.png", dpi=150, bbox_inches="tight"); plt.close()
